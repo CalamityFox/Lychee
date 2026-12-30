@@ -19,11 +19,11 @@ It uses the [niri](https://github.com/niri-wm/niri) scrolling window manager wit
 
 ### Rebasing
 
-You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to **Tokay** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Your data in `/home`, including Flatpak apps, persist across deployments.
+You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#rebasing) to ***Lychee*** from any existing [boot**c**](https://bootc.dev)/[RPM-OSTree](https://coreos.github.io/rpm-ostree) system. Your data in `/home`, including Flatpak apps, persist across deployments.
 
-`bootc switch --apply ghcr.io/calamityfox/tokay:latest`
+`bootc switch --apply ghcr.io/calamityfox/lychee:latest`
 
-> The first rebase is not verified since my Cosign key isn't installed yet, but all future upgrades are automatically verified against [`/usr/share/tokay/cosign.pub`](root/usr/share/tokay/cosign.pub)
+> The first rebase is not verified since my Cosign key isn't installed yet, but all future upgrades are automatically verified against [`/usr/share/lychee/cosign.pub`](root/usr/share/lychee/cosign.pub)
 
 <br>
 
@@ -32,10 +32,10 @@ You can [rebase](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-up
 If you with to be able to [pin your current deployment](https://docs.fedoraproject.org/en-US/atomic-desktops/updates-upgrades-rollbacks/#pinning-and-cleaning-deployments), or want to [layer packages](https://docs.fedoraproject.org/en-US/iot/adding-layered), you can rebase with RPM-OSTree directly. However, it's possible that [boot**c** will replace OSTree entirely](https://discussion.fedoraproject.org/t/why-replace-ostree-with-bootc-doesnt-ostree-do-its-job-well/147103/3) at some point.
 ```
 sudo ostree admin pin 0
-rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/tokay:latest
+rpm-ostree rebase --reboot ostree-unverified-registry:ghcr.io/calamityfox/lychee:latest
 
 # Optional: rebase again to signed image after booting from unsigned:
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/calamityfox/tokay:latest
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/calamityfox/lychee:latest
 ```
 > Unlike with boot**c**, OSTree doesn't automatically follow [`/etc/containers/policy.json`](root/etc/containers/policy.json) so you have to manually rebase to the signed image, after which all updates are verified.
 
@@ -43,7 +43,7 @@ rpm-ostree rebase ostree-image-signed:docker://ghcr.io/calamityfox/tokay:latest
 
 ### ISO builds
 
-Full ISO builds will come at some point, but I'm focusing on making **Tokay** actually work. Follow [#6](https://github.com/CalamityFox/Tokay/issues/6) for updates.
+Full ISO builds will come at some point, but I'm focusing on making ***Lychee*** actually work. Follow [#6](https://github.com/CalamityFox/Lychee/issues/6) for updates.
 
 <br>
 
@@ -52,7 +52,7 @@ Full ISO builds will come at some point, but I'm focusing on making **Tokay** ac
 
 ### Bug reporting
 
-If you find any bugs or issues in **Tokay**, please [report them!](https://github.com/CalamityFox/Tokay/issues) If you don't want to share the issue publicly you can also send me an email, and encrypt your message with my [age](https://github.com/FiloSottile/age) [`public key`](misc/age.pub):
+If you find any bugs or issues in ***Lychee***, please [report them!](https://github.com/CalamityFox/Lychee/issues) If you don't want to share the issue publicly you can also send me an email, and encrypt your message with my [age](https://github.com/FiloSottile/age) [`public key`](misc/age.pub):
 
 *calamityfox [at] purelymail [dot] com*
 
@@ -60,13 +60,13 @@ If you find any bugs or issues in **Tokay**, please [report them!](https://githu
 
 ### [`run.yml`](.github/workflows/run.yml) workflow
 
-**Tokay** pulls [fedora-bootc:latest](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `tokaymake`. It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
+***Lychee*** pulls [fedora-bootc:latest](quay.io/fedora/fedora-bootc) and builds it with [Buildah](https://buildah.io/) using the `lycheemake`. It's then rechunked with [Chunkah](https://github.com/coreos/chunkah) and pushed to GitHub's [Container Registry](https://github.blog/news-insights/product-news/introducing-github-container-registry), and signed with my [Cosign](https://github.com/sigstore/cosign) [`public key`](misc/cosign.pub) to verify the authenticity of the uploaded image.
 
 <br>
 
 ### [`tag.yml`](.github/workflows/tag.yml) workflow
 
-Changes to **Tokay** are pushed to `tokay:unstable`, where I test them to ensure nothing is broken. If a commit is stable, I promote it to `tokay:latest` and users can update to it.
+Changes to ***Lychee*** are pushed to `lychee:unstable`, where I test them to ensure nothing is broken. If a commit is stable, I promote it to `lychee:latest` and users can update to it.
 
 <br>
 
